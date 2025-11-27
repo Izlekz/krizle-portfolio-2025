@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Espanola | Photography Portfolio</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: #ffffff;
+            color: #004f98; 
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3 {
+            font-family: 'Playfair Display', serif;
+            color: #004f98;
+            line-height: 1.1;
+        }
+
+        a {
+            text-decoration: none;
+            color: #004f98;
+            transition: all 0.3s ease-in-out;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section-padding {
+            padding: 100px 0;
+        }
+
+        .navbar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: rgba(255, 255, 255, 0.98); 
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            z-index: 1000;
+            padding: 15px 0;
+        }
+
+        .nav-content {
+            display: flex;
+            justify-content: space-between; 
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 700;
+        }
+
+        .nav-links ul {
+            display: flex;
+            list-style: none;
+            gap: 40px;
+        }
+
+         .nav-links a {
+            font-weight: 500;
+            position: relative;
+            padding: 5px 0;
+            font-size: 16px;
+        }
+
+        .nav-links a:hover {
+            color: #ffb703;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 0;
+            height: 2px;
+            background-color: #ffb703;
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .hamburger {
+            display: none;
+            cursor: pointer;
+        }
+
+        .bar {
+            display: block;
+            width: 25px;
+            height: 3px;
+            margin: 5px auto;
+            -webkit-transition: all 0.3s ease-in-out;
+            transition: all 0.3s ease-in-out;
+            background-color: #004f98;
+        }
+
+        #home {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding-top: 80px;
+            background-image: linear-gradient(#0000008f, #000000b3), url(IMG_0266.JPG);
+            background-size: cover;
+            background-position: center 20%; 
+            background-attachment: fixed; 
+        }
+
+        .hero-layout {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            width: 100%;
+        }
+
+        .hero-text {
+            max-width: 800px;
+            color: #ffffff; 
+            padding: 30px;
+            border-radius: 10px;
+        }
+
+        .hero-text h1, .hero-text h2,
+        .hero-text h3 {
+            color: #ffffff;
+        }
+
+        .hero-text h1 {
+            font-size: 80px;
+            margin-bottom: 10px;
+        }
+
+        .hero-text h3 {
+            font-size: 32px;
+            font-weight: 500;
+            margin-bottom: 20px;
+        }
+
+        .typewriter-container {
+            font-size: 22px;
+            font-weight: 600;
+            color: #ffb703; 
+            min-height: 30px; 
+            margin-bottom: 20px;
+        }
+
+        .typed-cursor {
+            opacity: 1;
+            -webkit-animation: blink 0.7s infinite;
+            -moz-animation: blink 0.7s infinite;
+            animation: blink 0.7s infinite;
+            color: #ffb703;
+        }
+        
+        @keyframes blink {
+            0% { opacity: 1; }
+            50% { opacity: 0; }
+            100% { opacity: 1; }
+        }
+
+        .hero-text p {
+            margin-bottom: 40px;
+            font-size: 19px;
+            color: rgba(255, 255, 255, 0.85);
+        }
+
+        .btn-main {
+            display: inline-block;
+            padding: 12px 30px;
+            background-color: #ffb703; 
+            color: #004f98;
+            border: 2px solid #ffb703;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: 16px;
+            transition: all 0.3s ease-in-out;
+        }
+
+        .btn-main:hover {
+            background-color: transparent;
+            color: #ffb703;
+            border-color: #ffb703;
+        }
+
+        .portfolio-filter-btns {
+            margin-top: 40px;
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .btn-secondary {
+            display: inline-block;
+            padding: 12px 30px;
+            background-color: transparent; 
+            color: #ffb703;
+            border: 2px solid #ffb703;
+            border-radius: 30px;
+            font-weight: 700;
+            font-size: 16px;
+            transition: all 0.3s ease-in-out;
+        }
+
+        .btn-secondary:hover {
+            background-color: #ffb703;
+            color: #004f98;
+        }
+
+        #work-intro .btn-main {
+            background-color: #ffb703;
+            color: #004f98;
+            border-color: #ffb703;
+        }
+        #work-intro .btn-main:hover {
+            background-color: #004f98;
+            color: #ffb703;
+            border-color: #ffb703;
+        }
+
+        #about h2 {
+            font-size: 48px;
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+            display: inline-block;
+            width: 100%;
+        }
+
+        #about h2::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 4px;
+            background-color: #ffb703;
+            margin: 10px auto 0;
+        }
+
+        .about-intro {
+            text-align: center;
+            max-width: 800px;
+            margin: 0 auto 60px;
+            font-size: 18px;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .about-card {
+            background-color: #f9f9f9; 
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+
+        .about-card h3 {
+            font-size: 28px;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #ffb703;
+            padding-bottom: 5px;
+        }
+
+        .about-card ul {
+            list-style-type: none;
+        }
+
+        .about-card li {
+            padding: 5px 0;
+            font-size: 15px;
+        }
+
+        .skills-list li:before {
+            content: "\2022";
+            color: #ffb703;
+            font-weight: bold;
+            display: inline-block; 
+            width: 1em;
+            margin-left: -1em;
+        }
+
+        #work-intro {
+            background-color: #004f98;
+            color: #ffffff;
+            text-align: center;
+        }
+
+        #work-intro h2 {
+            color: #ffffff;
+            font-size: 56px;
+            margin-bottom: 20px;
+        }
+
+        #work-intro p {
+            max-width: 800px;
+            margin: 0 auto;
+            font-size: 19px;
+            color: rgba(255, 255, 255, 0.9);
+        }
+
+        .work-category {
+            padding: 80px 0;
+            border-bottom: 2px solid rgba(0, 0, 0, 0.1);
+        }
+
+        .category-header {
+            display: flex;
+            align-items: baseline;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .category-number {
+            font-size: 64px;
+            font-weight: 900;
+            font-family: 'Playfair Display', serif;
+            color: #ffb703;
+        }
+
+        .category-title {
+            font-size: 40px;
+            font-weight: 700;
+            text-transform: uppercase;
+        }
+
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); 
+            gap: 20px;
+        }
+
+        .work-card {
+            background-color: #ffffff;
+            border-radius: 5px;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.5s ease;
+        }
+
+        .work-card img {
+            width: 100%;
+            height: auto; 
+            object-fit: cover;
+            display: block;
+            transition: transform 0.3s ease-in-out;
+        }
+
+        .work-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+        }
+
+        .work-card:hover img {
+            transform: scale(1.05);
+        }
+
+        #contact {
+            background-color: #004f98;
+            color: #ffffff;
+            text-align: center;
+        }
+
+        #contact h2 {
+            color: #ffffff;
+            font-size: 56px;
+            margin-bottom: 15px;
+        }
+
+        #contact p {
+            font-size: 19px;
+            color: rgba(255, 255, 240, 0.9);
+            margin-bottom: 40px;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        .social-link i {
+            font-size: 40px;
+            color: #ffb703;
+            transition: color 0.2s;
+        }
+
+        .social-link i:hover {
+            color: #ffffff;
+        }
+
+        @media (max-width: 900px) {
+            .hero-text h1 { font-size: 54px; }
+            .hero-text h3 { font-size: 24px; }
+            
+            .hamburger {
+                display: block;
+                z-index: 1001;
+            }
+
+            .hamburger.active .bar:nth-child(2) {
+                opacity: 0;
+            }
+
+            .hamburger.active .bar:nth-child(1) {
+                transform: translateY(8px) rotate(45deg);
+            }
+
+            .hamburger.active .bar:nth-child(3) {
+                transform: translateY(-8px) rotate(-45deg);
+            }
+
+            .nav-links {
+                position: fixed;
+                left: -100%;
+                top: 70px; 
+                gap: 0;
+                flex-direction: column;
+                background-color: #ffffff;
+                width: 100%;
+                text-align: center;
+                transition: 0.3s;
+                box-shadow: 0 10px 10px rgba(0,0,0,0.1);
+                padding: 20px 0;
+            }
+
+            .nav-links.active {
+                left: 0;
+            }
+
+            .nav-links ul {
+                flex-direction: column;
+                gap: 30px;
+            }
+            
+            .project-grid {
+                grid-template-columns: repeat(auto-fit, minmax(100%, 1fr));
+            }
+
+            .portfolio-filter-btns {
+                flex-direction: column;
+                align-items: center;
+            }
+            .btn-main, .btn-secondary {
+                width: 100%;
+                max-width: 300px;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="navbar">
+        <div class="container nav-content">
+            <a href="#home" class="logo">Izle.</a>
+            
+            <div class="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+
+            <div class="nav-links" id="nav-links">
+                <ul>
+                    <li><a href="#about" class="nav-item">About Me</a></li>
+                    <li><a href="#work-intro" class="nav-item">Portfolio</a></li>
+                    <li><a href="#contact" class="btn-nav nav-item">Get in Touch</a></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <section id="home" class="section-padding">
+        <div class="container hero-layout">
+            <div class="hero-text">
+                <div style="height: 60px;"></div> 
+                <h3>Hello, I am</h3>
+                <h1>Krizle Espanola.</h1>
+              
+                <div class="typewriter-container">
+                    <span class="typewriter-text"></span>
+                </div>
+                <p>A Freelance Graphic Designer and Photographer based in the Philippines.</p>
+                <div class="hero-btns">
+                    <a href="#work-intro" class="btn-main">View Portfolio</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="section-padding">
+        <div class="container">
+            <h2>About Me</h2>
+            <p class="about-intro">Hi! I am Krizle Espanola, a third-year Multimedia Arts student from STI College. 
+            I am an Graphic Designer and aspiring Photographer, creating different style of graphics has been my language of expression.
+            My passion lies in crafting a distinctive art style that ensures to convey the right message with genuine and unique personality.</p>
+
+
+    
+    <section id="work-intro" class="section-padding">
+        <div class="container">
+            <h2>My Portfolio Showcase</h2>
+            <p>A selection of my recent visual work.</p>
+            
+        
+            <div class="portfolio-filter-btns">
+                <a href="#photography-skills" class="btn-secondary">Photography Portfolio</a>
+                <a href="#graphic-design-skills" class="btn-main">Graphic Design Portfolio</a>
+            </div>
+     
+        </div>
+    </section>
+
+    <section id="photography-skills" class="section-padding">
+        <div class="container">
+            <h2>My Photography Skill</h2>
+
+            <div class="about-grid">
+                <div class="about-card">
+                    <h3>Specialties</h3>
+                    <ul class="skills-list">
+                        <li>Portrait Photography</li>
+                        <li>Landscape Photography</li>
+                        <li>Product Photography</li>
+                        <li>Street Photography</li>
+                    </ul>
+                </div>
+                <div class="about-card">
+                    <h3>Technical Skills</h3>
+                    <ul class="skills-list">
+                        <li>Manual Camera Operation</li>
+                        <li>Composition & Rule of Thirds</li>
+                        <li>Prime & Zoom Lens Mastery</li>
+                        <li>Post-processing editing in Adobe Lightroom</li>
+                    </ul>
+                </div>
+                <div class="about-card">
+                    <h3>Experience</h3>
+                    <ul class="skills-list" style="list-style: none; padding: 0;">
+                        <li><strong>Freelance Photographer</strong> (June 2025-Present)</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="work-portrait" class="work-category">
+        <div class="container">
+            <div class="category-header">
+                <span class="category-number">01.</span>
+                <h3 class="category-title">Portrait Photography</h3>
+            </div>
+            <div class="project-grid">
+        
+                <div class="work-card"><img src="assets/portrait 1.jpg" alt="Portrait 1"></div>
+                <div class="work-card"><img src="assets/portrait 2.jpg" alt="Portrait 2"></div>
+                <div class="work-card"><img src="assets/portrait 3.jpg" alt="Portrait 3"></div>
+                <div class="work-card"><img src="assets/portrait 4.jpg" alt="Portrait 4"></div>
+                <div class="work-card"><img src="assets/portrait 5.jpg" alt="Portrait 5"></div>
+                <div class="work-card"><img src="assets/portrait 6.jpg" alt="Portrait 6"></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="work-landscape" class="work-category">
+        <div class="container">
+            <div class="category-header">
+                <span class="category-number">02.</span>
+                <h3 class="category-title">Landscape Photography</h3>
+            </div>
+            <div class="project-grid">
+                <div class="work-card"><img src="assets/1.jpg" alt="Landscape 1"></div>
+                <div class="work-card"><img src="assets/6.JPG" alt="Landscape 6"></div>
+                <div class="work-card"><img src="assets/3.JPG" alt="Landscape 3"></div>
+                <div class="work-card"><img src="assets/5.JPG" alt="Landscape 5"></div>
+                <div class="work-card"><img src="assets/4 (2).JPG" alt="Landscapes 4"></div>
+                <div class="work-card"><img src="assets/2.JPG" alt="Landscape 2"></div>
+            </div>
+        </div>
+    </section>
+    
+    <section id="work-product" class="work-category">
+        <div class="container">
+            <div class="category-header">
+                <span class="category-number">03.</span>
+                <h3 class="category-title">Product Photography</h3>
+            </div>
+            <div class="project-grid">
+                <div class="work-card"><img src="assets/product 1.jpg" alt="Product 1"></div>
+                <div class="work-card"><img src="assets/product 2.jpg" alt="Product 2"></div>
+                <div class="work-card"><img src="assets/product 3.jpg" alt="Product 3"></div>
+            </div>
+        </div>
+    </section>
+    
+
+     <section id="graphic-design-skills" class="section-padding">
+        <div class="container">
+            <h2>My Graphic Design Skill</h2>
+
+            <div class="about-grid">
+                <div class="about-card">
+                    <h3>Specialties</h3>
+                    <ul class="skills-list">
+                        <li>Social media post</li>
+                        <li>Poster</li>
+                        <li>Magazine Design</li>
+                        <li>Logo</li>
+                    </ul>
+                </div>
+                <div class="about-card">
+                    <h3>Technical Skills</h3>
+                    <ul class="skills-list">
+                        <li>Adobe photoshop</li>
+                        <li>Adobe Illustrator </li>
+                        <li>Canva</li>
+                        <li>Figma</li>
+                    </ul>
+                </div>
+                <div class="about-card">
+                    <h3>Experience</h3>
+                    <ul class="skills-list" style="list-style: none; padding: 0;">
+                        <li><strong>Freelance Graphic Deisgner</strong> (2020-Present)</li>
+                    </ul>
+                </div>
+            </div>
+    </section>
+
+    <section id="work-graphic-design" class="work-category">
+        <div class="container">
+            <div class="category-header">
+                <span class="category-number">04.</span>
+                <h3 class="category-title">Graphic Design - Posters</h3>
+            </div>
+            <div class="project-grid">
+                <div class="work-card"><img src="assets/poster 1.png" alt="Graphic Design 1"></div>
+                <div class="work-card"><img src="assets/poster 3.png" alt="Graphic Design 3"></div>
+                <div class="work-card"><img src="assets/poster 4.png" alt="Graphic Design 4"></div>
+                <div class="work-card"><img src="assets/poster 5.png" alt="Graphic Design 5"></div>
+                <div class="work-card"><img src="assets/poster 6.png" alt="Graphic Design 6"></div>
+            </div>
+        </div>
+
+    <section id="work-graphic-design" class="work-category">
+        <div class="container">
+            <div class="category-header">
+                <span class="category-number">05.</span>
+                <h3 class="category-title"> LogoFolio</h3>
+            </div>
+            <div class="project-grid">
+                <div class="work-card"><img src="assets/Espanola_Logo-01.png" alt="Graphic Design 1"></div>
+                <div class="work-card"><img src="assets/Espanola_Logo-02.png" alt="Graphic Design 2"></div>
+                <div class="work-card"><img src="assets/Espanola_Logo-03.png" alt="Graphic Design 3"></div>
+                <div class="work-card"><img src="assets/Espanola_Logo-04.png" alt="Graphic Design 4"></div>
+                <div class="work-card"><img src="assets/bc front 1.png" alt="Graphic Design 4"></div>
+                <div class="work-card"><img src="assets/bc back 2.png" alt="Graphic Design 4"></div>
+            </div>
+        </div>
+            
+    <section id="work-graphic-design" class="work-category">
+        <div class="container">
+            <div class="category-header">
+                <span class="category-number">06.</span>
+                <h3 class="category-title"> Magazine design</h3>
+            </div>
+            <div class="project-grid">
+                <div class="work-card"><img src="assets/espanola_articlepage-01.jpg" alt="Graphic Design 1"></div>
+                <div class="work-card"><img src="assets/magz 1.png" alt="Graphic Design 2"></div>
+                <div class="work-card"><img src="assets/magz 2.png" alt="Graphic Design 3"></div>
+                <div class="work-card"><img src="assets/magz 3.png" alt="Graphic Design 4"></div>
+            </div>
+        </div>
+    </section> 
+    
+    <section id="work-graphic-design" class="work-category">
+        <div class="container">
+            <div class="category-header">
+                <span class="category-number">07.</span>
+                <h3 class="category-title"> Social Media Post</h3>
+            </div>
+            <div class="project-grid">
+                <div class="work-card"><img src="assets/social (1).png" alt="Graphic Design 1"></div>
+                <div class="work-card"><img src="assets/social (2).png" alt="Graphic Design 2"></div>
+                <div class="work-card"><img src="assets/social 3.png" alt="Graphic Design 3"></div>
+                <div class="work-card"><img src="assets/social  4.png" alt="Graphic Design 4"></div>
+                <div class="work-card"><img src="assets/social 5.png" alt="Graphic Design 5"></div>
+                <div class="work-card"><img src="assets/social 6.png" alt="Graphic Design 6"></div>
+            </div>
+        </div>
+
+ 
+
+    <section id="contact" class="section-padding">
+        <div class="container">
+            <h2>Get in Touch</h2>
+            <p>Ready to collaborate? Connect with me.</p>
+            
+            <div class="social-links">
+                <a href="https://www.linkedin.com/in/krizle-an-espa%C3%B1ola-458509277/" class="social-link"><i class="fab fa-linkedin"></i></a>
+                <a href="https://www.instagram.com/iiz.kz" class="social-link"><i class="fab fa-instagram"></i></a>
+                <a href="mailto:espanolakrizlean@gmail.com" class="social-link"><i class="fas fa-envelope"></i></a>
+            </div>
+            
+            <p style="font-size: 14px; margin-top: 50px; color: #888;">&copy; 2025 Espanola.</p>
+        </div>
+    </section>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/typed.js@2.0.12"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+       
+            const typewriterElement = document.querySelector('.typewriter-text');
+            if (typewriterElement) {
+                
+                var typed = new Typed('.typewriter-text', {
+                    strings: ["Photographer.", "Visual Storyteller.", "Multimedia Artist."],
+                    typeSpeed: 70,      
+                    backSpeed: 50,      
+                    backDelay: 1500,    
+                    loop: true          
+                });
+            }
+
+            const hamburger = document.querySelector(".hamburger");
+            const navMenu = document.querySelector(".nav-links");
+            const navItems = document.querySelectorAll(".nav-item");
+
+            if (hamburger && navMenu) { 
+                hamburger.addEventListener("click", () => {
+                    hamburger.classList.toggle("active");
+                    navMenu.classList.toggle("active");
+                });
+            }
+
+      
+            navItems.forEach(item => {
+                item.addEventListener("click", () => {
+                    if (hamburger && navMenu) { 
+                        hamburger.classList.remove("active");
+                        navMenu.classList.remove("active");
+                    }
+                });
+            });
+        });
+    </script>
+
+</body>
+</html>
